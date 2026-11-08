@@ -40,6 +40,8 @@ npm run dev                  # http://localhost:3000, Admin unter /admin
 npm test                     # Unit-Tests für Berechnung, Matching, Bewertung
 ```
 
+**Windows-Kurzweg:** Doppelklick auf `start-windows.bat`. Das Skript installiert alles, legt `.env.local` an (Admin-Passwort `solar-test`) und zeigt die Adresse, die du im selben WLAN auf dem Handy öffnest.
+
 Im Admin-Bereich unter **Anbieter → „Demo-Anbieter laden“** lassen sich 4 fiktive Betriebe zum Testen anlegen.
 
 ## Betrieb
