@@ -1,0 +1,10 @@
+<svg class="ex-svg lg" viewBox="0 0 220 170" role="img"><title>Facepulls</title>
+<rect class="e" x="182" y="14" width="18" height="142" rx="3"/>
+<circle class="f" cx="182" cy="44" r="5"/>
+<line class="e thin" x1="20" y1="156" x2="205" y2="156"/>
+<ellipse class="m" cx="76" cy="60" rx="9" ry="7"/>
+<circle class="p" cx="82" cy="38" r="11"/>
+<path class="p" d="M80 51V106M80 106L72 154M80 106L92 154"/>
+<path class="e" style="stroke-width:2.5" d="M150 46L182 44"><animate attributeName="d" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="M150 46L182 44;M96 36L182 44;M96 36L182 44;M150 46L182 44;M150 46L182 44"/></path>
+<path class="p" d="M80 58L115 52L150 46"><animate attributeName="d" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="M80 58L115 52L150 46;M80 58L70 40L96 36;M80 58L70 40L96 36;M80 58L115 52L150 46;M80 58L115 52L150 46"/></path>
+</svg>

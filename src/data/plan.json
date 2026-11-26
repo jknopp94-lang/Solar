@@ -1,0 +1,41 @@
+{
+  "name": "Trainingsplan Josua",
+  "days": [
+    {
+      "id": "day1",
+      "title": "Tag 1 · Antefokus",
+      "exercises": [
+        { "id": "incline-db-press", "name": "Schrägbankdrücken (Kurzhantel)", "sets": 3, "repsMin": 6, "repsMax": 10, "target": "Obere Brust, vordere Schulter" },
+        { "id": "butterfly", "name": "Butterfly", "sets": 3, "repsMin": 8, "repsMax": 12, "target": "Brust" },
+        { "id": "reverse-butterfly", "name": "Butterfly reverse", "sets": 2, "repsMin": 8, "repsMax": 12, "target": "Hintere Schulter" },
+        { "id": "shoulder-press", "name": "Schulterdrücken", "sets": 2, "repsMin": 6, "repsMax": 8, "target": "Vordere/seitliche Schulter" },
+        { "id": "overhead-extension", "name": "Overhead extensions", "sets": 3, "repsMin": 8, "repsMax": 12, "target": "Trizeps" }
+      ]
+    },
+    {
+      "id": "day2",
+      "title": "Tag 2 · Legs",
+      "exercises": [
+        { "id": "squat", "name": "Squats", "sets": 3, "repsMin": 6, "repsMax": 8, "target": "Quadrizeps, Gesäß" },
+        { "id": "leg-curl", "name": "Beinbeuger", "sets": 3, "repsMin": 8, "repsMax": 10, "target": "Beinbizeps" },
+        { "id": "calf-raise", "name": "Wadenheben", "sets": 3, "repsMin": 8, "repsMax": 12, "target": "Waden" },
+        { "id": "leg-extension", "name": "Beinstrecker", "sets": 3, "repsMin": 8, "repsMax": 12, "target": "Quadrizeps" },
+        { "id": "adductors", "name": "Adduktoren", "sets": 2, "repsMin": 8, "repsMax": 12, "target": "Oberschenkel-Innenseite" },
+        { "id": "back-extension", "name": "Rückenstrecker", "sets": 2, "repsMin": 8, "repsMax": 12, "target": "Unterer Rücken" },
+        { "id": "abs", "name": "Bauch", "sets": 2, "repsMin": null, "repsMax": null, "toFailure": true, "target": "Bauch" }
+      ]
+    },
+    {
+      "id": "day3",
+      "title": "Tag 3 · Postefokus",
+      "exercises": [
+        { "id": "pull-up", "name": "Klimmzüge", "sets": 3, "repsMin": null, "repsMax": null, "target": "Latissimus, Bizeps" },
+        { "id": "row", "name": "Rows", "sets": 3, "repsMin": 6, "repsMax": 10, "target": "Oberer Rücken" },
+        { "id": "bench-press", "name": "Bankdrücken", "sets": 2, "repsMin": 6, "repsMax": 8, "target": "Brust, Trizeps" },
+        { "id": "facepull", "name": "Facepulls", "sets": 2, "repsMin": 8, "repsMax": 12, "target": "Hintere Schulter", "animated": true },
+        { "id": "lateral-raise", "name": "Lateral raise", "sets": 2, "repsMin": 8, "repsMax": 12, "target": "Seitliche Schulter", "animated": true },
+        { "id": "preacher-curl", "name": "Preachercurls", "sets": 3, "repsMin": 8, "repsMax": 12, "target": "Bizeps", "animated": true }
+      ]
+    }
+  ]
+}

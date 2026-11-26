@@ -1,0 +1,29 @@
+import type { SetLog } from './types';
+
+export const fmtKg = (n: number | null | undefined) =>
+  n == null ? '–' : `${n.toLocaleString('de-DE', { maximumFractionDigits: 2 })} kg`;
+
+export const fmtDate = (iso: string) =>
+  new Date(iso).toLocaleDateString('de-DE', { weekday: 'short', day: '2-digit', month: '2-digit', year: 'numeric' });
+
+export const fmtTime = (iso: string) =>
+  new Date(iso).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit' });
+
+export function fmtDuration(fromIso: string, toIso: string) {
+  const min = Math.round((new Date(toIso).getTime() - new Date(fromIso).getTime()) / 60000);
+  return min < 60 ? `${min} min` : `${Math.floor(min / 60)} h ${min % 60} min`;
+}
+
+export const fmtClock = (sec: number) => {
+  const s = Math.max(0, Math.ceil(sec));
+  return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+};
+
+/** z. B. "20 kg × 10 · 20 kg × 9" */
+export function fmtSets(sets: SetLog[]) {
+  const done = sets.filter((s) => s.done);
+  if (!done.length) return '–';
+  return done
+    .map((s) => [s.weightKg != null ? fmtKg(s.weightKg) : null, s.reps != null ? `× ${s.reps}` : null].filter(Boolean).join(' ') || '✓')
+    .join(' · ');
+}
