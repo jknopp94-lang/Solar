@@ -1,0 +1,92 @@
+{
+  "incline-db-press": [
+    "Bank auf ca. 30–45° einstellen, Schulterblätter zurück und nach unten ziehen.",
+    "Hanteln kontrolliert bis auf Brusthöhe absenken, Ellbogen etwa 45° vom Körper.",
+    "Nach oben drücken, ohne die Hanteln oben aneinanderzuschlagen."
+  ],
+  "butterfly": [
+    "Sitzhöhe so wählen, dass die Griffe etwa auf Brusthöhe sind.",
+    "Ellbogen leicht gebeugt und fixiert, die Bewegung kommt aus der Brust.",
+    "Vorne kurz zusammendrücken, dann langsam öffnen, bis die Brust gedehnt ist."
+  ],
+  "reverse-butterfly": [
+    "Brust ans Polster, Griffe etwa auf Schulterhöhe.",
+    "Arme mit leicht gebeugten Ellbogen weit nach hinten-außen führen.",
+    "Schultern unten lassen, nicht mit dem Nacken hochziehen."
+  ],
+  "shoulder-press": [
+    "Rücken fest an der Lehne, Bauch angespannt, kein Hohlkreuz.",
+    "Gewicht von Kinnhöhe senkrecht über den Kopf drücken.",
+    "Oben nicht ganz durchstrecken, langsam ablassen."
+  ],
+  "overhead-extension": [
+    "Oberarme eng am Kopf, sie bleiben während der Bewegung ruhig.",
+    "Gewicht hinter dem Kopf tief absenken, bis der Trizeps gedehnt ist.",
+    "Nur im Ellbogen strecken, Rumpf stabil halten."
+  ],
+  "squat": [
+    "Füße schulterbreit, Zehen leicht nach außen, Knie folgen den Zehen.",
+    "Hüfte nach hinten-unten, Rücken gerade, Brust bleibt oben.",
+    "Mindestens bis die Oberschenkel parallel sind, aus den Fersen hochdrücken."
+  ],
+  "leg-curl": [
+    "Knie auf Höhe der Maschinendrehachse ausrichten.",
+    "Ferse kontrolliert Richtung Gesäß ziehen, Hüfte bleibt am Polster.",
+    "Langsam zurück, unten nicht ablegen."
+  ],
+  "calf-raise": [
+    "Vorfuß auf der Kante, Fersen frei.",
+    "Unten tief in die Dehnung gehen, kurz halten.",
+    "So hoch wie möglich auf die Zehenspitzen drücken, oben kurz halten."
+  ],
+  "leg-extension": [
+    "Rücken an der Lehne, Knie auf Höhe der Drehachse.",
+    "Beine bis fast zur Streckung heben, oben kurz anspannen.",
+    "Langsam ablassen, ohne das Gewicht abzulegen."
+  ],
+  "adductors": [
+    "Aufrecht sitzen, Rücken an der Lehne.",
+    "Beine kontrolliert zusammendrücken, kurz halten.",
+    "Langsam öffnen, nur so weit, wie es sich gut anfühlt."
+  ],
+  "back-extension": [
+    "Polster knapp unter der Hüfte, Oberkörper frei beweglich.",
+    "Mit geradem Rücken absenken und wieder aufrichten.",
+    "Oben nur bis zur Linie mit den Beinen, nicht überstrecken."
+  ],
+  "abs": [
+    "Lendenwirbelsäule bleibt am Boden.",
+    "Oberkörper einrollen, Kinn nicht auf die Brust ziehen.",
+    "Ausatmen beim Hochkommen, langsam zurück."
+  ],
+  "pull-up": [
+    "Griff etwas weiter als schulterbreit, aus dem ruhigen Hang starten.",
+    "Schulterblätter zuerst nach unten ziehen, dann Brust zur Stange.",
+    "Kontrolliert ganz ablassen, kein Schwung."
+  ],
+  "row": [
+    "Brust raus, Rücken gerade, Oberkörper ruhig.",
+    "Griff zum Bauch ziehen, Ellbogen nah am Körper nach hinten.",
+    "Schulterblätter am Ende zusammenziehen, langsam nach vorn lassen."
+  ],
+  "bench-press": [
+    "Schulterblätter zusammen, Füße fest am Boden.",
+    "Stange kontrolliert zur unteren Brust absenken.",
+    "Gerade nach oben drücken, Handgelenke über den Ellbogen."
+  ],
+  "facepull": [
+    "Seilzug ungefähr auf Stirnhöhe einstellen.",
+    "Seil zur Stirn ziehen, Ellbogen bleiben hoch und gehen nach außen.",
+    "Am Ende die Hände auseinanderziehen."
+  ],
+  "lateral-raise": [
+    "Ellbogen leicht gebeugt.",
+    "Nur bis Schulterhöhe anheben, mit den Ellbogen führen.",
+    "Kein Schwung aus dem Oberkörper."
+  ],
+  "preacher-curl": [
+    "Oberarme die ganze Zeit flach auf dem Polster.",
+    "Unten den Arm nicht ganz durchstrecken.",
+    "Langsam ablassen, das schont den Ellbogen."
+  ]
+}

@@ -1,0 +1,10 @@
+<svg class="ex-svg lg" viewBox="0 0 220 170" role="img"><title>Preachercurls</title>
+<line class="e thin" x1="20" y1="156" x2="200" y2="156"/>
+<path class="e" d="M88 80L134 114" style="stroke-width:7"/>
+<path class="e" d="M122 112V156M106 156H140M46 118H86M62 118V156"/>
+<ellipse class="m" cx="100" cy="80" rx="12" ry="6" transform="rotate(37 100 80)"/>
+<circle class="p" cx="70" cy="44" r="11"/>
+<path class="p" d="M72 57L76 116L104 120L104 154"/>
+<path class="p" d="M78 64L124 100L148 128"><animate attributeName="d" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="M78 64L124 100L148 128;M78 64L124 100L112 62;M78 64L124 100L112 62;M78 64L124 100L148 128;M78 64L124 100L148 128"/></path>
+<circle class="f" cx="150" cy="130" r="8"><animate attributeName="cx" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="150;111;111;150;150"/><animate attributeName="cy" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="130;59;59;130;130"/></circle>
+</svg>

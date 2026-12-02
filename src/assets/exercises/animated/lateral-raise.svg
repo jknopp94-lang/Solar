@@ -1,0 +1,10 @@
+<svg class="ex-svg lg" viewBox="0 0 220 170" role="img"><title>Lateral raise</title>
+<line class="e thin" x1="20" y1="156" x2="200" y2="156"/>
+<ellipse class="m" cx="94" cy="58" rx="7" ry="8"/><ellipse class="m" cx="126" cy="58" rx="7" ry="8"/>
+<circle class="p" cx="110" cy="32" r="11"/>
+<path class="p" d="M110 45V106M96 56H124M110 106L100 154M110 106L120 154"/>
+<path class="p" d="M96 56L91 82L89 106"><animate attributeName="d" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="M96 56L91 82L89 106;M96 56L72 56L50 62;M96 56L72 56L50 62;M96 56L91 82L89 106;M96 56L91 82L89 106"/></path>
+<path class="p" d="M124 56L129 82L131 106"><animate attributeName="d" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="M124 56L129 82L131 106;M124 56L148 56L170 62;M124 56L148 56L170 62;M124 56L129 82L131 106;M124 56L129 82L131 106"/></path>
+<circle class="f" cx="89" cy="108" r="7"><animate attributeName="cx" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="89;48;48;89;89"/><animate attributeName="cy" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="108;63;63;108;108"/></circle>
+<circle class="f" cx="131" cy="108" r="7"><animate attributeName="cx" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="131;172;172;131;131"/><animate attributeName="cy" dur="3s" repeatCount="indefinite" keyTimes="0;0.35;0.55;0.9;1" values="108;63;63;108;108"/></circle>
+</svg>
