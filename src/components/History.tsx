@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { allExercises, getDay, plan } from '../plan';
+import { allExercises, getExercise, plan } from '../plan';
+import { sessionPlan, sessionTitle } from '../workout';
 import { bestWeight, deleteSession, previousLog, useSessions } from '../storage';
 import { fmtDate, fmtDuration, fmtKg, fmtSets, fmtTime } from '../format';
 import { Header } from './Header';
@@ -28,14 +29,13 @@ function SessionList() {
   return (
     <ul className="hist-list">
       {list.map((s) => {
-        const day = getDay(s.dayId);
         const sets = s.exercises.reduce((n, e) => n + e.sets.filter((x) => x.done).length, 0);
         const isOpen = open === s.id;
         return (
           <li key={s.id} className="card hist">
             <button className="hist-head" onClick={() => setOpen(isOpen ? null : s.id)} aria-expanded={isOpen}>
               <div>
-                <strong>{day?.title ?? s.dayId}</strong>
+                <strong>{sessionTitle(s)}</strong>
                 <span className="muted small">
                   {fmtDate(s.startedAt)} · {fmtTime(s.startedAt)}
                   {s.finishedAt ? ` · ${fmtDuration(s.startedAt, s.finishedAt)}` : ' · läuft'} · {sets} Sätze
@@ -47,7 +47,7 @@ function SessionList() {
               <div className="hist-body">
                 <table>
                   <tbody>
-                    {(day?.exercises ?? []).map((ex) => {
+                    {sessionPlan(s).map(getExercise).filter((ex) => ex != null).map((ex) => {
                       const log = s.exercises.find((e) => e.exerciseId === ex.id);
                       return (
                         <tr key={ex.id}>

@@ -1,37 +1,39 @@
-import { cues, getDay, repsLabel } from '../plan';
+import { cues, getDay, getExercise, repsLabel } from '../plan';
 import { go } from '../router';
 import { activeSession, bestWeight, getLog, previousLog, shouldIncrease, useSessions, useSettings } from '../storage';
-import { fmtDate, fmtKg, fmtSets } from '../format';
+import { fmtAgo, fmtDate, fmtKg, fmtSummary } from '../format';
 import type { RestTimer } from '../timer';
-import type { DayId } from '../types';
-import { updateSet } from '../workout';
-import { NotFound } from './DayView';
+import { addToPlan, sessionPlan, updateSet } from '../workout';
 import { Header } from './Header';
+import { NotFound } from './NotFound';
 import { SetRow } from './SetRow';
 import { Sketch } from './Sketch';
+import { useWakeLock } from './Today';
 
-export function ExerciseView({ dayId, exId, timer }: { dayId: string; exId: string; timer: RestTimer }) {
-  const day = getDay(dayId);
+export function ExerciseView({ exId, timer }: { exId: string; timer: RestTimer }) {
   const sessions = useSessions();
   const settings = useSettings();
-  const ex = day?.exercises.find((e) => e.id === exId);
-  if (!day || !ex) return <NotFound />;
+  const ex = getExercise(exId);
+  useWakeLock();
+  if (!ex) return <NotFound />;
 
   const active = activeSession(sessions);
-  const current = active?.dayId === dayId ? active : undefined;
-  const log = getLog(current, ex);
-  const prev = previousLog(sessions, ex.id, current?.id);
+  const today = sessionPlan(active);
+  const inToday = today.includes(ex.id);
+  const log = getLog(active, ex);
+  const prev = previousLog(sessions, ex.id, active?.id);
   const best = bestWeight(sessions, ex.id);
-  const idx = day.exercises.findIndex((e) => e.id === ex.id);
-  const next = day.exercises[idx + 1];
+  const idx = today.indexOf(ex.id);
+  const next = idx >= 0 ? getExercise(today[idx + 1] ?? '') : undefined;
   const allDone = log.sets.slice(0, ex.sets).every((s) => s.done);
   const upNow = shouldIncrease(ex, log);
-  const upPrev = !current?.exercises.some((e) => e.exerciseId === ex.id && e.sets.some((s) => s.done)) && shouldIncrease(ex, prev?.log);
+  const upPrev = !log.sets.some((s) => s.done) && shouldIncrease(ex, prev?.log);
   const repsHint = ex.repsMax != null ? `${ex.repsMin}–${ex.repsMax}` : 'Wdh';
+  const sub = inToday ? `Heute · Übung ${idx + 1}/${today.length}` : getDay(ex.dayId)?.title;
 
   return (
     <main className="page">
-      <Header title={ex.name} sub={`${day.title} · Übung ${idx + 1}/${day.exercises.length}`} backTo={`day/${dayId}`} />
+      <Header title={ex.name} sub={sub} backTo="" />
 
       <figure className="hero-sketch">
         <Sketch id={ex.id} large label={ex.name} />
@@ -42,6 +44,10 @@ export function ExerciseView({ dayId, exId, timer }: { dayId: string; exId: stri
         <span className="chip">{repsLabel(ex)}</span>
         <span className="chip muscle">{ex.target}</span>
       </div>
+
+      {!inToday && (
+        <button className="btn block add-today" onClick={() => addToPlan([ex.id])}>+ Zu heute hinzufügen</button>
+      )}
 
       {(upNow || upPrev) && (
         <div className="notice up" role="status">
@@ -55,7 +61,9 @@ export function ExerciseView({ dayId, exId, timer }: { dayId: string; exId: stri
       <section className="card sets" aria-labelledby="sets-h">
         <div className="sets-head">
           <h2 id="sets-h">Sätze</h2>
-          <span className="muted small">{prev ? `Letztes Mal (${fmtDate(prev.session.startedAt)}): ${fmtSets(prev.log.sets)}` : 'Noch keine Werte vom letzten Mal'}</span>
+          <span className="muted small">
+            {prev ? `Zuletzt ${fmtAgo(prev.session.startedAt)} (${fmtDate(prev.session.startedAt)}): ${fmtSummary(prev.log.sets)}` : 'Noch keine Werte vom letzten Mal'}
+          </span>
         </div>
         {log.sets.slice(0, ex.sets).map((s, i) => (
           <SetRow
@@ -64,9 +72,9 @@ export function ExerciseView({ dayId, exId, timer }: { dayId: string; exId: stri
             set={s}
             prev={prev?.log.sets[i]}
             repsHint={repsHint}
-            onChange={(v) => updateSet(dayId as DayId, ex, i, v)}
+            onChange={(v) => updateSet(ex, i, v)}
             onDone={(v) => {
-              updateSet(dayId as DayId, ex, i, v);
+              updateSet(ex, i, v);
               timer.start(settings.restSeconds);
             }}
           />
@@ -85,11 +93,11 @@ export function ExerciseView({ dayId, exId, timer }: { dayId: string; exId: stri
 
       <div className="actions">
         {next ? (
-          <button className={`btn block ${allDone ? 'primary' : ''}`} onClick={() => go(`day/${dayId}/ex/${next.id}`, true)}>
+          <button className={`btn block ${allDone ? 'primary' : ''}`} onClick={() => go(`ex/${next.id}`, true)}>
             Weiter: {next.name} ›
           </button>
         ) : (
-          <button className={`btn block ${allDone ? 'primary' : ''}`} onClick={() => go(`day/${dayId}`, true)}>
+          <button className={`btn block ${allDone ? 'primary' : ''}`} onClick={() => go('', true)}>
             Zur Übersicht
           </button>
         )}

@@ -136,8 +136,49 @@ ul { list-style: none; margin: 0; padding: 0; }
 .progress > span { display: block; height: 100%; background: var(--primary); border-radius: inherit; transition: width .3s; }
 .top-progress { margin: -4px 0 12px; }
 
-.ex-card { display: flex; align-items: center; gap: 12px; }
+/* Übungskarte: [Griff] [Skizze + Text + Zähler] [+/−] */
+.ex-card { display: flex; align-items: stretch; padding: 0; overflow: hidden; }
+.ex-open {
+  flex: 1; min-width: 0; display: flex; align-items: center; gap: 12px;
+  padding: 12px; border: 0; background: none; text-align: left; cursor: pointer;
+}
+.ex-open:active { background: var(--surface-2); }
+.ex-card.today .ex-open { padding-left: 4px; }
 .ex-card-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 1px; align-items: flex-start; }
+.ex-card-text strong { line-height: 1.25; }
+.ex-card .thumb { width: 64px; }
+.ex-card .count { min-width: 40px; height: 40px; font-size: .9rem; }
+.ex-open { gap: 10px; padding: 10px 10px 10px 12px; }
+.last { color: var(--text); opacity: .85; }
+.last b { color: var(--primary); font-weight: 700; }
+.drag-handle {
+  flex: none; width: 36px; display: grid; place-items: center;
+  border: 0; background: none; color: var(--muted); cursor: grab;
+  touch-action: none; -webkit-user-select: none; user-select: none;
+}
+.drag-handle:active { cursor: grabbing; color: var(--primary); }
+.mini-btn {
+  flex: none; width: 44px; align-self: center; height: 44px; margin-right: 8px;
+  border-radius: 999px; border: 1px solid var(--line); background: var(--surface-2);
+  font-size: 1.5rem; font-weight: 600; line-height: 1; cursor: pointer;
+  display: grid; place-items: center;
+}
+.mini-btn.add { background: var(--primary); border-color: var(--primary); color: var(--primary-ink); }
+.mini-btn.remove { color: var(--muted); }
+.mini-btn:active { filter: brightness(.9); }
+.sortable { display: grid; gap: 10px; }
+.sortable-item { transition: transform .18s ease; position: relative; }
+.sortable-item.is-dragged .ex-card, .ex-card.lifted { box-shadow: 0 12px 28px rgb(0 0 0 / .22); border-color: var(--primary); }
+body.dragging { -webkit-user-select: none; user-select: none; cursor: grabbing; }
+.empty { padding: 18px; border: 2px dashed var(--line); border-radius: var(--radius); color: var(--muted); text-align: center; }
+.section-h.big { margin-top: 28px; font-size: .95rem; }
+.group { margin-top: 10px; }
+.group + .group { margin-top: 18px; }
+.group-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 0 4px 8px; }
+.group-head h3 { margin: 0; font-size: 1rem; }
+.group-head > div { display: flex; flex-direction: column; }
+.add-today { margin-top: 12px; }
+.hero .progress { margin-top: 10px; }
 .ex-card.complete { border-color: color-mix(in srgb, var(--ok) 50%, var(--line)); }
 .thumb { width: 84px; flex: none; background: var(--surface-2); border-radius: 10px; padding: 4px; }
 .thumb.sm { width: 64px; }

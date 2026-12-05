@@ -18,7 +18,10 @@ export type SetLog = { weightKg: number | null; reps: number | null; done: boole
 export type ExerciseLog = { exerciseId: string; sets: SetLog[] };
 export type Session = {
   id: string;
-  dayId: DayId;
+  /** Nur bei alten Einheiten (vor der freien Auswahl) gesetzt. */
+  dayId?: DayId;
+  /** Heute geplante Übungen in Reihenfolge. */
+  plan?: string[];
   startedAt: string;
   finishedAt?: string;
   exercises: ExerciseLog[];

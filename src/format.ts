@@ -27,3 +27,27 @@ export function fmtSets(sets: SetLog[]) {
     .map((s) => [s.weightKg != null ? fmtKg(s.weightKg) : null, s.reps != null ? `× ${s.reps}` : null].filter(Boolean).join(' ') || '✓')
     .join(' · ');
 }
+
+/** "heute", "gestern", "vor 3 Tagen" – nach Kalendertagen. */
+export function fmtAgo(iso: string) {
+  const d = new Date(iso);
+  const start = (x: Date) => new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime();
+  const days = Math.round((start(new Date()) - start(d)) / 86400000);
+  if (days <= 0) return 'heute';
+  if (days === 1) return 'gestern';
+  return `vor ${days} Tagen`;
+}
+
+/** Kurzform, z. B. "3 Sätze · 20 kg × 10/9/8" */
+export function fmtSummary(sets: SetLog[]) {
+  const done = sets.filter((s) => s.done);
+  if (!done.length) return '';
+  const n = `${done.length} ${done.length === 1 ? 'Satz' : 'Sätze'}`;
+  const weights = [...new Set(done.map((s) => s.weightKg))];
+  const reps = done.map((s) => s.reps ?? '–').join('/');
+  if (weights.length === 1) {
+    const w = weights[0];
+    return w != null ? `${n} · ${fmtKg(w)} × ${reps}` : `${n} · ${reps} Wdh.`;
+  }
+  return `${n} · ` + done.map((s) => `${s.weightKg ?? '–'}×${s.reps ?? '–'}`).join(' · ') + ' kg';
+}

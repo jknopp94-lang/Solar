@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from 'react';
-import type { DayId, ExerciseLog, Session, SetLog, Settings } from './types';
+import type { ExerciseLog, Session, SetLog, Settings } from './types';
 import type { Exercise } from './types';
 
 const SESSIONS_KEY = 'trainingsplan.sessions';
@@ -62,9 +62,9 @@ export const activeSession = (list: Session[]) => [...list].filter((s) => !s.fin
 
 export const lastSession = (list: Session[]) => [...list].sort(byStartDesc)[0];
 
-export function newSession(dayId: DayId): Session {
+export function newSession(): Session {
   const id = typeof crypto.randomUUID === 'function' ? crypto.randomUUID() : String(Date.now());
-  return { id, dayId, startedAt: new Date().toISOString(), exercises: [] };
+  return { id, plan: [], startedAt: new Date().toISOString(), exercises: [] };
 }
 
 export function upsertSession(s: Session) {
