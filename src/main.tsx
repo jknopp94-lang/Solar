@@ -3,8 +3,10 @@ import { createRoot } from 'react-dom/client';
 import { registerSW } from 'virtual:pwa-register';
 import App from './App';
 import './styles.css';
+import { closeStaleSession } from './workout';
 
 registerSW({ immediate: true });
+closeStaleSession();
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

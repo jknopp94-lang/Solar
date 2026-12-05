@@ -1,7 +1,7 @@
-import { DayView, NotFound } from './components/DayView';
 import { ExerciseView } from './components/ExerciseView';
 import { History } from './components/History';
-import { Home } from './components/Home';
+import { NotFound } from './components/NotFound';
+import { Today } from './components/Today';
 import { RestTimerBar } from './components/RestTimerBar';
 import { SettingsView } from './components/SettingsView';
 import { useRoute } from './router';
@@ -13,11 +13,13 @@ export default function App() {
   const parts = route.split('/');
 
   let view;
-  if (!route) view = <Home />;
+  if (!route) view = <Today />;
   else if (parts[0] === 'history') view = <History />;
   else if (parts[0] === 'settings') view = <SettingsView />;
-  else if (parts[0] === 'day' && parts.length === 2) view = <DayView dayId={parts[1]} />;
-  else if (parts[0] === 'day' && parts[2] === 'ex' && parts[3]) view = <ExerciseView dayId={parts[1]} exId={parts[3]} timer={timer} />;
+  else if (parts[0] === 'ex' && parts[1]) view = <ExerciseView exId={parts[1]} timer={timer} />;
+  // alte Links (#/day/…/ex/…) weiter unterstützen
+  else if (parts[0] === 'day' && parts[2] === 'ex' && parts[3]) view = <ExerciseView exId={parts[3]} timer={timer} />;
+  else if (parts[0] === 'day') view = <Today />;
   else view = <NotFound />;
 
   return (

@@ -18,9 +18,3 @@ export function repsLabel(ex: Exercise): string {
   if (ex.repsMin == null || ex.repsMax == null) return 'freie Wdh.';
   return `${ex.repsMin}–${ex.repsMax} Wdh.`;
 }
-
-export function nextDayId(last: DayId | undefined): DayId {
-  if (!last) return plan.days[0].id;
-  const i = plan.days.findIndex((d) => d.id === last);
-  return plan.days[(i + 1) % plan.days.length].id;
-}

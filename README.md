@@ -16,8 +16,8 @@ iPhone: Safari → Teilen → „Zum Home-Bildschirm". Android: Chrome → „Ap
 
 ## Funktionen
 
-- Tagesauswahl mit Vorschlag des nächsten Tags
-- Übungsliste mit Skizze, Sätzen und Wiederholungsvorgabe
+- Startseite „Heute“: Übungen frei per **+** für heute auswählen (oder einen ganzen Plan-Tag mit **Alle +**), Reihenfolge per Drag and Drop am Griff ☰ ändern, mit **−** wieder entfernen
+- Jede Übung zeigt, wann sie zuletzt gemacht wurde (in Tagen) und mit wie vielen Sätzen, Gewicht und Wiederholungen
 - Detailansicht mit großer Skizze (Facepulls, Lateral raise, Preachercurls animiert), Zielmuskel und Technik-Hinweisen
 - Satz-Logging (kg + Wdh.), Werte vom letzten Mal als Platzhalter; beim Abhaken eines leeren Satzes werden sie übernommen
 - Pausentimer startet automatisch nach dem Abhaken (Standard 90 s), mit Vibration und Signalton
