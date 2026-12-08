@@ -3,7 +3,7 @@ import { go } from '../router';
 import { activeSession, bestWeight, getLog, previousLog, shouldIncrease, useSessions, useSettings } from '../storage';
 import { fmtAgo, fmtDate, fmtKg, fmtSummary } from '../format';
 import type { RestTimer } from '../timer';
-import { addToPlan, sessionPlan, updateSet } from '../workout';
+import { addSet, addToPlan, removeLastSet, sessionPlan, updateSet } from '../workout';
 import { Header } from './Header';
 import { NotFound } from './NotFound';
 import { SetRow } from './SetRow';
@@ -65,12 +65,13 @@ export function ExerciseView({ exId, timer }: { exId: string; timer: RestTimer }
             {prev ? `Zuletzt ${fmtAgo(prev.session.startedAt)} (${fmtDate(prev.session.startedAt)}): ${fmtSummary(prev.log.sets)}` : 'Noch keine Werte vom letzten Mal'}
           </span>
         </div>
-        {log.sets.slice(0, ex.sets).map((s, i) => (
+        {log.sets.map((s, i) => (
           <SetRow
             key={`${ex.id}-${i}`}
             index={i}
             set={s}
-            prev={prev?.log.sets[i]}
+            extra={i >= ex.sets}
+            prev={prev?.log.sets[i] ?? (i > 0 ? log.sets[i - 1] : undefined)}
             repsHint={repsHint}
             onChange={(v) => updateSet(ex, i, v)}
             onDone={(v) => {
@@ -79,6 +80,21 @@ export function ExerciseView({ exId, timer }: { exId: string; timer: RestTimer }
             }}
           />
         ))}
+        <div className="set-tools">
+          <button className="btn small" onClick={() => addSet(ex)}>+ Satz</button>
+          {log.sets.length > ex.sets && (
+            <button
+              className="btn small"
+              onClick={() => {
+                const last = log.sets[log.sets.length - 1];
+                if (last.done && !confirm('Den letzten Zusatzsatz mit seinen Werten löschen?')) return;
+                removeLastSet(ex);
+              }}
+            >
+              − Satz
+            </button>
+          )}
+        </div>
         {best != null && <p className="muted small best">Bestes Gewicht bisher: {fmtKg(best)}</p>}
       </section>
 

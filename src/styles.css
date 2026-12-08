@@ -234,6 +234,9 @@ body.dragging { -webkit-user-select: none; user-select: none; cursor: grabbing; 
 .check.on { background: var(--ok); border-color: var(--ok); color: var(--surface); }
 .set-row.is-done .field input { background: var(--ok-bg); border-color: transparent; }
 .best { margin: 8px 0 0; }
+.set-no sup { color: var(--primary); font-size: .7em; margin-left: 1px; }
+.set-tools { display: flex; gap: 8px; margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--line); }
+.set-tools .btn { flex: 1; }
 
 .cues { padding-left: 20px; list-style: disc; display: grid; gap: 6px; }
 

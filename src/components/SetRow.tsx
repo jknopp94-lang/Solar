@@ -4,6 +4,7 @@ import type { SetLog } from '../types';
 type Props = {
   index: number;
   set: SetLog;
+  extra?: boolean;
   prev?: SetLog;
   repsHint: string;
   onChange: (s: SetLog) => void;
@@ -16,7 +17,7 @@ const parse = (v: string): number | null => {
 };
 const show = (n: number | null | undefined) => (n == null ? '' : String(n).replace('.', ','));
 
-export function SetRow({ index, set, prev, repsHint, onChange, onDone }: Props) {
+export function SetRow({ index, set, extra, prev, repsHint, onChange, onDone }: Props) {
   // lokaler Text, damit "22," beim Tippen nicht verloren geht
   const [w, setW] = useState(show(set.weightKg));
   const [r, setR] = useState(show(set.reps));
@@ -34,8 +35,8 @@ export function SetRow({ index, set, prev, repsHint, onChange, onDone }: Props) 
   };
 
   return (
-    <div className={`set-row ${set.done ? 'is-done' : ''}`}>
-      <span className="set-no" aria-hidden="true">{index + 1}</span>
+    <div className={`set-row ${set.done ? 'is-done' : ''} ${extra ? 'is-extra' : ''}`}>
+      <span className="set-no" title={extra ? 'Zusatzsatz' : undefined}>{index + 1}{extra && <sup>+</sup>}</span>
       <label className="field">
         <span className="sr-only">Satz {index + 1} Gewicht in kg</span>
         <input
