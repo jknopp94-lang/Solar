@@ -4,7 +4,7 @@ import { go } from '../router';
 import { activeSession, getLog, previousLog, shouldIncrease, useSessions } from '../storage';
 import { fmtAgo, fmtSummary } from '../format';
 import type { Exercise, Session } from '../types';
-import { addToPlan, doneCount, finishSession, removeFromPlan, sessionPlan, setPlan } from '../workout';
+import { addToPlan, doneCapped, doneCount, finishSession, removeFromPlan, sessionPlan, setPlan } from '../workout';
 import { Sketch } from './Sketch';
 import { Sortable } from './Sortable';
 
@@ -14,7 +14,7 @@ export function Today() {
   const today = sessionPlan(active);
   const todayEx = today.map(getExercise).filter(Boolean) as Exercise[];
   const total = todayEx.reduce((n, e) => n + e.sets, 0);
-  const done = todayEx.reduce((n, e) => n + doneCount(active, e), 0);
+  const done = todayEx.reduce((n, e) => n + doneCapped(active, e), 0);
 
   useWakeLock(done > 0);
 
@@ -158,7 +158,7 @@ function ExerciseCard({ ex, sessions, active, inToday, dragging, handle, action 
         </span>
         {inToday && (
           <span className={`count ${complete ? 'full' : ''}`} aria-label={`${n} von ${ex.sets} Sätzen`}>
-            {complete ? '✓' : `${n}/${ex.sets}`}
+            {!complete ? `${n}/${ex.sets}` : n > ex.sets ? `✓+${n - ex.sets}` : '✓'}
           </span>
         )}
       </button>

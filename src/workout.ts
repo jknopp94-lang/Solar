@@ -44,9 +44,25 @@ export function removeFromPlan(id: string) {
 
 export function updateSet(ex: Exercise, index: number, value: SetLog) {
   const s = ensureSession();
+  setSets(s, ex, getLog(s, ex).sets.map((x, i) => (i === index ? value : x)));
+}
+
+/** Zusätzlichen Satz über die Vorgabe hinaus anhängen. */
+export function addSet(ex: Exercise) {
+  const s = ensureSession();
+  setSets(s, ex, [...getLog(s, ex).sets, { weightKg: null, reps: null, done: false }]);
+}
+
+/** Letzten Zusatzsatz entfernen (nie unter die Vorgabe). */
+export function removeLastSet(ex: Exercise) {
+  const s = ensureSession();
+  const sets = getLog(s, ex).sets;
+  if (sets.length <= ex.sets) return;
+  setSets(s, ex, sets.slice(0, -1));
+}
+
+function setSets(s: Session, ex: Exercise, sets: SetLog[]) {
   const plan = sessionPlan(s);
-  const log = getLog(s, ex);
-  const sets = log.sets.map((x, i) => (i === index ? value : x));
   const exercises = s.exercises.some((e) => e.exerciseId === ex.id)
     ? s.exercises.map((e) => (e.exerciseId === ex.id ? { ...e, sets } : e))
     : [...s.exercises, { exerciseId: ex.id, sets }];
@@ -71,7 +87,11 @@ export function closeStaleSession() {
   setSessions(getSessions().map((x) => (x.id === s.id ? { ...x, finishedAt: new Date(lastTouch + 90 * 60_000).toISOString() } : x)));
 }
 
-export const doneCount = (s: Session | undefined, ex: Exercise) => getLog(s, ex).sets.slice(0, ex.sets).filter((x) => x.done).length;
+/** Erledigte Sätze inkl. Zusatzsätzen. */
+export const doneCount = (s: Session | undefined, ex: Exercise) => getLog(s, ex).sets.filter((x) => x.done).length;
+
+/** Für Fortschrittsanzeigen: höchstens die Vorgabe zählen. */
+export const doneCapped = (s: Session | undefined, ex: Exercise) => Math.min(ex.sets, doneCount(s, ex));
 
 /** Titel einer Einheit, z. B. "Antefokus + Legs". */
 export function sessionTitle(s: Session): string {
