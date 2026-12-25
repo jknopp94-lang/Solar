@@ -173,3 +173,35 @@ legend { font-weight: 600; padding: 0 6px; }
 .filters a.active { background: var(--primary); color: var(--primary-contrast); border-color: var(--primary); }
 .inline-form { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
 .inline-form input[type='number'] { width: 110px; }
+
+/* 3D-Dachplaner */
+.planner { display: grid; grid-template-columns: minmax(0, 1fr) 440px; gap: 16px; max-width: 1400px; margin: 0 auto; padding: 0 16px; align-items: start; }
+.planner-view { position: sticky; top: 12px; }
+.scene3d { width: 100%; height: calc(100vh - 140px); min-height: 420px; border-radius: var(--radius); overflow: hidden; border: 1px solid var(--border); background: #cfe3f2; touch-action: none; }
+.scene-loading { display: flex; align-items: center; justify-content: center; color: #39424a; }
+.planner-hud { position: absolute; left: 12px; top: 12px; background: rgb(255 255 255 / 0.9); color: #1c2420; padding: 6px 12px; border-radius: 8px; font-size: 0.9rem; box-shadow: var(--shadow); }
+.planner-hint { margin-top: 6px; }
+.planner-side { min-width: 0; }
+.planner-side .card { padding: 18px; }
+.planner-side .card + .card { margin-top: 12px; }
+.planner-side h2 { font-size: 1.05rem; }
+.planner-side .field { margin-bottom: 12px; }
+.planner-side input[type='range'] { width: 100%; accent-color: var(--primary); }
+.result-list { list-style: none; padding: 0; margin: 10px 0 0; }
+.result-list li + li { border-top: 1px solid var(--border); }
+.linklike { background: none; border: 0; padding: 8px 0; color: var(--primary); font: inherit; text-align: left; cursor: pointer; width: 100%; }
+table.planes tr { cursor: pointer; }
+table.planes tr.sel td { background: color-mix(in srgb, var(--accent) 18%, var(--surface)); }
+table.planes td, table.planes th { padding: 8px; }
+table.planes .badge { margin-left: 6px; }
+@media (max-width: 900px) {
+  .planner { grid-template-columns: minmax(0, 1fr); }
+  .planner-view { position: relative; top: 0; }
+  .scene3d { height: 58vh; min-height: 320px; }
+}
+.nowrap { white-space: nowrap; }
+@media (max-width: 520px) {
+  table.planes { font-size: 0.82rem; }
+  table.planes td, table.planes th { padding: 6px 5px; }
+  table.planes .nowrap { white-space: normal; }
+}

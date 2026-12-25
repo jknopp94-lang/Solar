@@ -56,6 +56,29 @@ export default function Questionnaire() {
   const topRef = useRef<HTMLDivElement>(null);
 
   const set = (patch: Partial<Answers>) => setA((prev) => ({ ...prev, ...patch }));
+  const [fromPlanner, setFromPlanner] = useState<{ modules: number; kWp: number; module: string; address: string } | null>(null);
+
+  // Übernahme aus dem 3D-Dachplaner (/dachplaner → „Planung übernehmen“)
+  useEffect(() => {
+    if (!new URLSearchParams(window.location.search).has('planer')) return;
+    try {
+      const raw = sessionStorage.getItem('solar-dachplaner');
+      if (!raw) return;
+      const d = JSON.parse(raw) as { roofShape?: string; pitch?: number; faces?: RoofFace[]; planned?: { modules: number; kWp: number; module: string; address: string } };
+      const shapes = ['satteldach', 'walmdach', 'pultdach', 'flachdach'];
+      setA((prev) => ({
+        ...prev,
+        wants: { ...prev.wants, pv: true },
+        roofShape: shapes.includes(d.roofShape ?? '') ? (d.roofShape as Answers['roofShape']) : prev.roofShape,
+        pitch: typeof d.pitch === 'number' ? d.pitch : prev.pitch,
+        faces: Array.isArray(d.faces) && d.faces.length ? d.faces.slice(0, 4) : prev.faces,
+      }));
+      if (d.planned) setFromPlanner(d.planned);
+      topRef.current?.scrollIntoView({ block: 'start' });
+    } catch {
+      /* ungültige Daten ignorieren */
+    }
+  }, []);
 
   const steps: StepId[] = useMemo(() => {
     const s: StepId[] = ['start', 'projekt'];
@@ -215,6 +238,12 @@ export default function Questionnaire() {
         <div className="errors" role="alert"><ul>{errors.map((e) => <li key={e}>{e}</li>)}</ul></div>
       )}
 
+      {fromPlanner && step === 'start' && (
+        <div className="insight">
+          <strong>Ihre Planung aus dem 3D-Dachplaner wurde übernommen</strong>
+          <span className="small">{fromPlanner.modules} Module ({fromPlanner.module}) · {fromPlanner.kWp.toLocaleString('de-DE')} kWp{fromPlanner.address ? ` · ${fromPlanner.address}` : ''}. Dachmaße und Ausrichtung sind im Schritt „Ihr Dach“ schon eingetragen.</span>
+        </div>
+      )}
       {step === 'start' && (
         <>
           <div className="field">
@@ -297,6 +326,9 @@ export default function Questionnaire() {
 
           <div className="field">
             <div className="label">Maße der Dachflächen, die belegt werden sollen</div>
+            <div className="hint" style={{ marginBottom: 6 }}>
+              Lieber anschaulich? <a href="/dachplaner">Dach im 3D-Planer vermessen und Module platzieren →</a>
+            </div>
             <div className="hint" style={{ marginBottom: 10 }}>
               {a.roofShape === 'flachdach'
                 ? 'Länge und Breite der Dachfläche. Tipp: Im Online-Kartendienst mit dem Messwerkzeug ermitteln.'

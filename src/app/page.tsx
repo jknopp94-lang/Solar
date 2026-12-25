@@ -10,6 +10,7 @@ export default function Home() {
           Wir gleichen Ihr Dach, Ihr Auto und Ihre Wünsche mit dem tatsächlichen Leistungsangebot der Betriebe ab –
           und schlagen nur die vor, die dazu passen.
         </p>
+        <p><a className="btn secondary" href="/dachplaner">Neu: Dach in 3D planen →</a></p>
         <div className="usp">
           <div><strong>Modulformat passend zum Dach</strong>Wir rechnen aus, ob kompakte, Standard- oder Großformat-Module am meisten Leistung bringen.</div>
           <div><strong>Wallbox passend zum Auto</strong>Ein- oder dreiphasig, 11 oder 22 kW, bidirektional – abgestimmt auf Ihr Fahrzeug.</div>
