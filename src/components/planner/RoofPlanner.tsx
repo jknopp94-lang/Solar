@@ -50,6 +50,19 @@ export default function RoofPlanner() {
   const [aerialOnRoof, setAerialOnRoof] = useState(true);
   const [aerialState, setAerialState] = useState<'aus' | 'laedt' | 'ok' | 'fehlt'>('aus');
 
+  // Geteilte Planung: /dachplaner?modell=<Base64-JSON eines manuellen Dachmodells>
+  useEffect(() => {
+    const raw = new URLSearchParams(window.location.search).get('modell');
+    if (!raw) return;
+    try {
+      const m = JSON.parse(atob(raw.replace(/-/g, '+').replace(/_/g, '/'))) as Partial<ManualRoof>;
+      setManual((cur) => ({ ...cur, ...m }));
+      setMode('manuell');
+    } catch {
+      /* ungültiger Link – Standardmodell bleibt */
+    }
+  }, []);
+
   // Gebäude: LoD2 (ggf. per Ziegelmessung korrigiert) oder manuelles Modell
   const building: Building = useMemo(() => {
     if (mode === 'lod2' && lod2) {
