@@ -26,7 +26,9 @@ export async function GET(req: Request) {
       const lon = Number(r.lon);
       return { label: street && city ? `${street}, ${city}` : r.display_name, lat, lon, ...toUtm32(lat, lon) };
     });
-    const body = { results };
+    // Gleiche Adressen (z. B. Gebäude und Eingang) nur einmal anzeigen
+    const seen = new Set<string>();
+    const body = { results: results.filter((r) => (seen.has(r.label) ? false : (seen.add(r.label), true))) };
     cache.set(key, body);
     return NextResponse.json(body);
   } catch {

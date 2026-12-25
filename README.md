@@ -21,6 +21,24 @@ Mit Einwilligung des Kunden werden die Leads an diese Betriebe verkauft.
   Wallbox (11/22 kW, Phasenumschaltung, bidirektional, Eichrecht), Finanzierung, Lead-Preis, Monatskontingent
 - Umsatzübersicht
 
+**3D-Dachplaner (`/dachplaner`)**
+- Adresse eingeben: Das Gebäude wird aus dem amtlichen **3D-Gebäudemodell NRW (LoD2)** geladen, mit allen Dachflächen samt Neigung, Ausrichtung und Maßen. Darunter liegt das **Luftbild NRW** (DOP, ca. 10 cm).
+- Ohne 3D-Modell, also außerhalb von NRW oder wenn der Dienst nicht erreichbar ist: Das Dach wird manuell nachgebaut (Sattel-, Walm-, Pult- oder Flachdach) und auf dem Luftbild ausgerichtet.
+- **Genaues Maß über die Dachziegel:** Ziegel entlang der Traufe × Deckbreite und Reihen × Lattweite ergeben das Dachmaß. Vorlagen für gängige Ziegel sind enthalten. Ein Ziegelraster im 3D-Modell hilft beim Abgleich.
+- Automatische Modulbelegung je Fläche (Format, Hoch- oder Querformat, Randabstand). Einzelne Module lassen sich per Antippen entfernen, z. B. bei Dachfenstern oder Schornsteinen.
+- Ertrag je Fläche nach Ausrichtung und Neigung. „Planung übernehmen“ trägt die Maße direkt in die Anfrage ein.
+
+Datenquellen (frei, ohne API-Schlüssel):
+
+| Zweck | Dienst | Lizenz |
+|---|---|---|
+| 3D-Gebäude | `https://ogc-api.nrw.de/3dg/v1` (OGC API Features, Geobasis NRW) | dl-de/zero-2-0 |
+| Luftbild | `https://www.wms.nrw.de/geobasis/wms_nw_dop` (WMS, Geobasis NRW) | dl-de/zero-2-0 |
+| Adresssuche | Nominatim (OpenStreetMap) | ODbL; Nutzungsrichtlinie beachten, für viel Verkehr eigenen Geocoder nutzen |
+
+Die Anbindung an das 3D-Modell versteht CityJSON, CityJSONSeq und CityGML. Die Collection wird automatisch erkannt.
+Bei Bedarf lassen sich Dienst und Namen über die Umgebungsvariablen `LOD2_API`, `LOD2_COLLECTION`, `DOP_WMS` und `DOP_LAYER` einstellen.
+
 ## Matching-Logik (`src/lib/matching.ts`)
 
 Ein Betrieb wird nur vorgeschlagen, wenn er **alle Pflichtkriterien** erfüllt. Pflichtkriterien sind:

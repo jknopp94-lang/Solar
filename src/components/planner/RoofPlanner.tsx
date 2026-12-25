@@ -48,7 +48,7 @@ export default function RoofPlanner() {
   const [tiles, setTiles] = useState<Record<string, TileCount>>({});
   const [showGrid, setShowGrid] = useState(true);
   const [aerialOnRoof, setAerialOnRoof] = useState(true);
-  const [aerialOk, setAerialOk] = useState(true);
+  const [aerialState, setAerialState] = useState<'aus' | 'laedt' | 'ok' | 'fehlt'>('aus');
 
   // Gebäude: LoD2 (ggf. per Ziegelmessung korrigiert) oder manuelles Modell
   const building: Building = useMemo(() => {
@@ -91,14 +91,15 @@ export default function RoofPlanner() {
     return { rows, count, kWp, kwh };
   }, [building, frames, modules, disabled, mod.wp]);
 
-  const aerial = place && aerialOk ? { url: `/api/geo/luftbild?e=${place.e.toFixed(1)}&n=${place.n.toFixed(1)}&s=${AERIAL_HALF_SIZE}`, halfSizeM: AERIAL_HALF_SIZE } : null;
+  const aerial = place && aerialState === 'ok' ? { url: `/api/geo/luftbild?e=${place.e.toFixed(1)}&n=${place.n.toFixed(1)}&s=${AERIAL_HALF_SIZE}`, halfSizeM: AERIAL_HALF_SIZE } : null;
 
-  // Prüfen, ob das Luftbild geladen werden kann (sonst neutrale Fläche)
+  // Luftbild erst verwenden, wenn es wirklich geladen ist (sonst neutrale Fläche)
   useEffect(() => {
     if (!place) return;
-    setAerialOk(true);
+    setAerialState('laedt');
     const img = new Image();
-    img.onerror = () => setAerialOk(false);
+    img.onload = () => setAerialState('ok');
+    img.onerror = () => setAerialState('fehlt');
     img.src = `/api/geo/luftbild?e=${place.e.toFixed(1)}&n=${place.n.toFixed(1)}&s=${AERIAL_HALF_SIZE}`;
   }, [place]);
 
@@ -240,8 +241,9 @@ export default function RoofPlanner() {
           )}
           {place && <p className="small" style={{ marginTop: 8 }}><b>{place.label}</b></p>}
           {status && <p className="small muted">{status}</p>}
-          {place && !aerialOk && <p className="small muted">Luftbild nicht verfügbar – Darstellung ohne Luftbild.</p>}
-          {place && aerialOk && (
+          {aerialState === 'laedt' && <p className="small muted">Luftbild wird geladen …</p>}
+          {aerialState === 'fehlt' && <p className="small muted">Luftbild nicht verfügbar – Darstellung ohne Luftbild.</p>}
+          {aerialState === 'ok' && (
             <label className="check small"><input type="checkbox" checked={aerialOnRoof} onChange={(e) => setAerialOnRoof(e.target.checked)} /> Luftbild auf das Dach projizieren</label>
           )}
         </section>
